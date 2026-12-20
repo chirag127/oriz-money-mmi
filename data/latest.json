@@ -2,7 +2,7 @@
   "source": "tickertape",
   "value": 55.7,
   "zone": "Greed",
-  "ts": "2026-12-19T13:32:11+00:00",
+  "ts": "2026-12-20T13:40:46+00:00",
   "source_date": "2026-12-18T14:20:00.890Z",
   "raw": 59.76,
   "nifty": 25728.55,
@@ -34,5 +34,5 @@
       "date": "2025-12-11T00:00:00.000Z"
     }
   ],
-  "summary": "Tickertape Market Mood Index at 55.7 (Greed), Nifty 25,728.55, India VIX down 13.39; above yesterday’s 52 but below last week’s 61 and last month’s 77."
+  "summary": "Tickertape Market Mood Index at 55.7 (Greed), with Nifty at 25,728.55 and India VIX down 13.39, indicating moderately optimistic sentiment and lower volatility."
 }
