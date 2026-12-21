@@ -1,38 +1,38 @@
 {
   "source": "tickertape",
-  "value": 55.7,
+  "value": 52.59,
   "zone": "Greed",
-  "ts": "2026-12-20T13:40:46+00:00",
-  "source_date": "2026-12-18T14:20:00.890Z",
-  "raw": 59.76,
-  "nifty": 25728.55,
-  "vix": -13.39,
-  "fii": -98193,
+  "ts": "2026-12-21T17:05:56+00:00",
+  "source_date": "2026-12-21T14:20:01.823Z",
+  "raw": 45.41,
+  "nifty": 25562.55,
+  "vix": -13.62,
+  "fii": -94945,
   "comparisons": [
     {
       "label": "Yesterday",
-      "value": 51.84,
+      "value": 55.7,
       "zone": "Greed",
-      "date": "2026-12-17T00:00:00.000Z"
+      "date": "2026-12-18T00:00:00.000Z"
     },
     {
       "label": "Last week",
-      "value": 61.19,
+      "value": 53.41,
       "zone": "Greed",
-      "date": "2026-12-11T00:00:00.000Z"
+      "date": "2026-12-14T00:00:00.000Z"
     },
     {
       "label": "Last month",
-      "value": 76.59,
+      "value": 72.99,
       "zone": "Extreme Greed",
-      "date": "2026-11-17T00:00:00.000Z"
+      "date": "2026-11-18T00:00:00.000Z"
     },
     {
       "label": "Last year",
-      "value": 36.28,
+      "value": 42.25,
       "zone": "Fear",
-      "date": "2025-12-11T00:00:00.000Z"
+      "date": "2025-12-12T00:00:00.000Z"
     }
   ],
-  "summary": "Tickertape Market Mood Index at 55.7 (Greed), with Nifty at 25,728.55 and India VIX down 13.39, indicating moderately optimistic sentiment and lower volatility."
+  "summary": "MMI 52.6 indicates mild greed, easing from 56 yesterday and last month’s 73; Nifty 25,562.55, VIX down 13.62%."
 }
