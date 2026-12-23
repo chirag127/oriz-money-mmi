@@ -1,38 +1,38 @@
 {
   "source": "tickertape",
-  "value": 47.28,
-  "zone": "Fear",
-  "ts": "2026-12-22T15:24:19+00:00",
-  "source_date": "2026-12-22T14:20:01.308Z",
-  "raw": 49.15,
-  "nifty": 25465.2,
-  "vix": -13.38,
+  "value": 53.83,
+  "zone": "Greed",
+  "ts": "2026-12-23T15:05:05+00:00",
+  "source_date": "2026-12-23T14:20:00.986Z",
+  "raw": 58.51,
+  "nifty": 25526,
+  "vix": -13.07,
   "fii": -100089,
   "comparisons": [
     {
       "label": "Yesterday",
-      "value": 52.59,
-      "zone": "Greed",
-      "date": "2026-12-21T00:00:00.000Z"
+      "value": 47.28,
+      "zone": "Fear",
+      "date": "2026-12-22T00:00:00.000Z"
     },
     {
       "label": "Last week",
-      "value": 55.01,
+      "value": 56.87,
       "zone": "Greed",
-      "date": "2026-12-15T00:00:00.000Z"
+      "date": "2026-12-16T00:00:00.000Z"
     },
     {
       "label": "Last month",
-      "value": 71.87,
+      "value": 74.79,
       "zone": "Extreme Greed",
-      "date": "2026-11-19T00:00:00.000Z"
+      "date": "2026-11-20T00:00:00.000Z"
     },
     {
       "label": "Last year",
-      "value": 37.29,
+      "value": 33.58,
       "zone": "Fear",
-      "date": "2025-12-15T00:00:00.000Z"
+      "date": "2025-12-16T00:00:00.000Z"
     }
   ],
-  "summary": "MMI at 47.3 (Fear) reflects moderating sentiment versus 53 yesterday, 55 last week, and 72 last month, as VIX falls 13.38%."
+  "summary": "The Indian market's MMI slightly compressed over the day, shifting from 'Greed' to neutral, while touching a historical low last year."
 }
