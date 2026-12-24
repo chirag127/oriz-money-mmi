@@ -33,10 +33,8 @@ export interface HistPoint {
   zone: string;
 }
 
-const EMPTY: Reading = {
+const DEFAULTS: Omit<Reading, 'value' | 'zone'> = {
   source: '',
-  value: 0,
-  zone: 'Extreme Fear',
   ts: '',
   source_date: '',
   raw: null,
@@ -58,13 +56,24 @@ function readFirst(candidates: string[]): string | null {
   return null;
 }
 
-export function loadReading(): Reading {
+export function loadReading(): Reading | null {
   const raw = readFirst(dataDir('latest.json'));
-  if (!raw) return EMPTY;
+  if (!raw) return null;
   try {
-    return { ...EMPTY, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.value !== 'number' || !Number.isFinite(parsed.value)
+      || parsed.value < 0 || parsed.value > 100) return null;
+    const zone = parsed.value < 30 ? 'Extreme Fear' : parsed.value < 50 ? 'Fear'
+      : parsed.value < 70 ? 'Greed' : 'Extreme Greed';
+    const comparisons = Array.isArray(parsed.comparisons) ? parsed.comparisons.map((c: Comparison) => {
+      const available = c && typeof c.value === 'number' && Number.isFinite(c.value)
+        && c.value >= 0 && c.value <= 100;
+      return { label: c?.label ?? '', date: c?.date ?? '', value: available ? c.value : null,
+        zone: available ? c.zone : '' };
+    }) : [];
+    return { ...DEFAULTS, ...parsed, zone, comparisons };
   } catch {
-    return EMPTY;
+    return null;
   }
 }
 

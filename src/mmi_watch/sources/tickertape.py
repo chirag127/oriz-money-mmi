@@ -12,6 +12,8 @@ The page HTML is JS-hydrated, but the value is served by a public JSON endpoint
 
 from __future__ import annotations
 
+import math
+
 from ..models import Comparison, MmiReading
 from ..util import classify_zone, fetch_json
 from .base import Source
@@ -24,12 +26,24 @@ _HORIZONS = [
 ]
 
 
+def _indicator(raw: object, name: str) -> float:
+    if isinstance(raw, bool):
+        raise ValueError(f"{name}: invalid indicator")
+    try:
+        value = float(raw)
+    except (ValueError, TypeError) as e:
+        raise ValueError(f"{name}: invalid indicator") from e
+    if not math.isfinite(value) or not 0 <= value <= 100:
+        raise ValueError(f"{name}: indicator outside 0..100")
+    return round(value, 2)
+
+
 def parse_reading(data: dict, name: str = "tickertape") -> MmiReading:
     """Build an MmiReading from the api.tickertape.in/mmi/now `data` object."""
     ind = data.get("indicator")
     if ind is None:
         raise ValueError(f"{name}: no 'indicator' in payload")
-    value = round(float(ind), 2)
+    value = _indicator(ind, name)
     reading = MmiReading(
         value=value,
         zone=classify_zone(value),
@@ -41,10 +55,13 @@ def parse_reading(data: dict, name: str = "tickertape") -> MmiReading:
     )
     for key, label in _HORIZONS:
         sub = data.get(key)
-        if isinstance(sub, dict) and sub.get("indicator") is not None:
-            v = round(float(sub["indicator"]), 2)
+        if isinstance(sub, dict):
+            try:
+                v = _indicator(sub.get("indicator"), f"{name}: {key}")
+            except ValueError:
+                v = None
             reading.comparisons.append(
-                Comparison(label=label, value=v, zone=classify_zone(v), date=str(sub.get("date", "")))
+                Comparison(label=label, value=v, zone=classify_zone(v) if v is not None else "", date=str(sub.get("date", "")))
             )
     return reading
 

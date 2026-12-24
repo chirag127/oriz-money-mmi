@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
+from tempfile import mkstemp
 
 from .llm.summary import commentary
 from .models import MmiReading
@@ -39,24 +41,35 @@ def load_previous(data_dir: Path) -> MmiReading | None:
 def write_snapshot(reading: MmiReading, source: str, data_dir: Path) -> None:
     """latest.json = current reading. history/<date>.json = append-only intraday
     log for that UTC day (drives the sparkline)."""
-    data_dir.mkdir(parents=True, exist_ok=True)
     payload = {"source": source, **reading.to_dict()}
-    (data_dir / "latest.json").write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-
     hist_dir = data_dir / "history"
-    hist_dir.mkdir(exist_ok=True)
     day = reading.ts[:10] or "snapshot"
     hist_file = hist_dir / f"{day}.json"
     points: list[dict] = []
     if hist_file.exists():
-        try:
-            points = json.loads(hist_file.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            points = []
+        points = json.loads(hist_file.read_text(encoding="utf-8"))
+        if not isinstance(points, list):
+            raise ValueError("snapshot history must be a JSON array")
     points.append({"ts": reading.ts, "value": reading.value, "zone": reading.zone})
-    hist_file.write_text(json.dumps(points, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Validate and stage both files before replacing either existing snapshot.
+    snapshots = [
+        (hist_file, json.dumps(points, indent=2, ensure_ascii=False, allow_nan=False)),
+        (data_dir / "latest.json", json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False)),
+    ]
+    hist_dir.mkdir(parents=True, exist_ok=True)
+    staged: list[tuple[Path, Path]] = []
+    try:
+        for destination, text in snapshots:
+            fd, name = mkstemp(prefix=f".{destination.name}.", suffix=".tmp", dir=destination.parent)
+            os.close(fd)
+            temporary = Path(name)
+            staged.append((temporary, destination))
+            temporary.write_text(text, encoding="utf-8")
+        for temporary, destination in staged:
+            temporary.replace(destination)
+    finally:
+        for temporary, _ in staged:
+            temporary.unlink(missing_ok=True)
     log.info("wrote latest.json + history/%s.json (%d points)", day, len(points))
 
 

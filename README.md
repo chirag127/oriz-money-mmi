@@ -77,10 +77,24 @@ tests/                # pytest
 pip install -e ".[dev]"
 python -m mmi_watch --data data --no-notify   # read + classify + commentary
 pytest -q                                     # tests
-cd site && npm install && npm run build        # build the site (use npm, not pnpm)
+cd site && pnpm install --frozen-lockfile && pnpm run build
 ```
 
 CLI flags: `--no-llm`, `--no-notify`, `--iterations N`, `--interval S`, `-v`.
+
+The site uses the checked-out ORIZ shell/design packages under
+`oriz-site/subs/oriz-misc/subs/oriz-kit/packages/`; those sibling packages must be
+available before installing site dependencies. No package is fetched by the offline
+loader tests: `node --test site/tests/data.test.mjs` (Node 22.18+).
+
+Missing or invalid current snapshots display **Market mood data unavailable**, not
+zero. A valid zero remains a measured reading. Invalid historical comparison values
+are shown as **Unavailable** without hiding a valid current reading.
+
+Snapshot output is validated as strict JSON before writing. Both files are staged
+before replacement, and an unreadable history file stops the write rather than
+resetting history. Each file replacement is atomic; the latest/history pair is not
+a multi-file transaction.
 
 ## Configuration
 

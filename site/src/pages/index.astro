@@ -8,13 +8,13 @@ import { loadReading, loadHistory } from '../lib/data';
 
 const r = loadReading();
 const hist = loadHistory();
-const updated = r.ts ? new Date(r.ts).toUTCString() : 'awaiting first run';
+const updated = r?.ts ? new Date(r.ts).toUTCString() : 'awaiting first run';
 const zoneColor =
-  r.value < 30
+  r && r.value < 30
     ? 'var(--zone-fear)'
-    : r.value < 50
+    : r && r.value < 50
       ? 'var(--zone-fear-soft)'
-      : r.value < 70
+      : r && r.value < 70
         ? 'var(--zone-greed-soft)'
         : 'var(--zone-greed)';
 const fmt = (n: number | null) => (n === null ? '—' : Intl.NumberFormat('en-IN').format(n));
@@ -31,6 +31,7 @@ const fmt = (n: number | null) => (n === null ? '—' : Intl.NumberFormat('en-IN
     </div>
 
     <section id="gauge" class="mt-6 scroll-mt-4"><Card class="text-center"><CardContent>
+      {r ? <>
       <Gauge value={r.value} zone={r.zone} />
       <p class="num mt-2 text-6xl font-bold leading-none" style={`color:${zoneColor}`}>{r.value.toFixed(1)}</p>
       <p class="mt-2 text-lg font-semibold uppercase tracking-wide" style={`color:${zoneColor}`}>{r.zone}</p>
@@ -41,30 +42,31 @@ const fmt = (n: number | null) => (n === null ? '—' : Intl.NumberFormat('en-IN
         {r.fii !== null && <span>FII <b class="text-foreground">{fmt(r.fii)}</b></span>}
         {r.raw !== null && <span>Raw <b class="text-foreground">{r.raw}</b></span>}
       </p>
+      </> : <p class="py-8 text-lg text-muted-foreground">Market mood data unavailable. Awaiting a valid source reading.</p>}
     </CardContent></Card>
     </section>
 
-    {r.comparisons.length > 0 && (
-      <section id="compare" class="mt-8 scroll-mt-4">
-        <h2 class="text-xl font-semibold">Compare</h2>
+    <section id="compare" class="mt-8 scroll-mt-4">
+      <h2 class="text-xl font-semibold">Compare</h2>
+    {r && r.comparisons.length > 0 ? (
         <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
           {r.comparisons.map((c) => (
             <li><Card size="sm"><CardContent>
               <p class="text-sm text-muted-foreground">{c.label}</p>
-              <p class="num mt-1 text-2xl font-semibold">{c.value?.toFixed(1) ?? '—'}</p>
-              <div><Badge variant="outline">{c.zone}</Badge></div>
+              <p class="num mt-1 text-2xl font-semibold">{c.value?.toFixed(1) ?? 'Unavailable'}</p>
+              {c.value !== null && <div><Badge variant="outline">{c.zone}</Badge></div>}
             </CardContent></Card></li>
           ))}
         </ul>
-      </section>
-    )}
+    ) : <p class="mt-3 text-muted-foreground">Comparison data unavailable.</p>}
+    </section>
 
     <section id="history" class="mt-8 scroll-mt-4">
       <h2 class="text-xl font-semibold">Intraday history</h2>
       <Card size="sm" class="mt-3"><CardContent><Sparkline points={hist} /></CardContent></Card>
     </section>
 
-    <p class="num mt-8 text-sm text-muted-foreground">Source: {r.source || '—'} · updated {updated}</p>
+    <p class="num mt-8 text-sm text-muted-foreground">Source: {r?.source || '—'} · updated {updated}</p>
     <p class="mt-2 text-sm text-muted-foreground">Not investment advice. MMI is a sentiment gauge, not a trade signal.</p>
   </article>
 </Base>

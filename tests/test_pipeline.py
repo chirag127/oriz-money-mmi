@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from mmi_watch.models import MmiReading
 from mmi_watch.pipeline import write_snapshot, load_previous, _change_key
 
@@ -28,6 +30,47 @@ def test_history_appends_intraday(tmp_path: Path):
     hist = json.loads((tmp_path / "history" / "2026-08-05.json").read_text(encoding="utf-8"))
     assert len(hist) == 2
     assert [p["value"] for p in hist] == [73.1, 74.5]
+
+
+@pytest.mark.parametrize("broken", ['{', '{}'])
+def test_invalid_history_does_not_erase_previous_snapshot(tmp_path: Path, broken):
+    write_snapshot(_reading(73.1), "tickertape", tmp_path)
+    latest = tmp_path / "latest.json"
+    history = tmp_path / "history" / "2026-08-05.json"
+    before = latest.read_bytes()
+    history.write_text(broken, encoding="utf-8")
+    with pytest.raises(ValueError):
+        write_snapshot(_reading(74.5), "tickertape", tmp_path)
+    assert latest.read_bytes() == before
+    assert history.read_text(encoding="utf-8") == broken
+
+
+def test_partial_write_failure_preserves_snapshots(tmp_path: Path, monkeypatch):
+    write_snapshot(_reading(73.1), "tickertape", tmp_path)
+    latest = tmp_path / "latest.json"
+    history = tmp_path / "history" / "2026-08-05.json"
+    before = (latest.read_bytes(), history.read_bytes())
+    original = Path.write_text
+
+    def fail_write(path, text, *args, **kwargs):
+        original(path, text[:5], *args, **kwargs)
+        raise OSError("synthetic interrupted write")
+
+    monkeypatch.setattr(Path, "write_text", fail_write)
+    with pytest.raises(OSError, match="synthetic"):
+        write_snapshot(_reading(74.5), "tickertape", tmp_path)
+    assert (latest.read_bytes(), history.read_bytes()) == before
+    assert list(tmp_path.rglob("*.tmp")) == []
+
+
+def test_nonfinite_snapshot_does_not_replace_existing_files(tmp_path: Path):
+    write_snapshot(_reading(73.1), "tickertape", tmp_path)
+    latest = tmp_path / "latest.json"
+    history = tmp_path / "history" / "2026-08-05.json"
+    before = (latest.read_bytes(), history.read_bytes())
+    with pytest.raises(ValueError):
+        write_snapshot(_reading(float("nan")), "tickertape", tmp_path)
+    assert (latest.read_bytes(), history.read_bytes()) == before
 
 
 def test_load_previous(tmp_path: Path):
