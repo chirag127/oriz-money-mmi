@@ -1,38 +1,38 @@
 {
   "source": "tickertape",
-  "value": 53.83,
+  "value": 56.24,
   "zone": "Greed",
-  "ts": "2026-12-23T15:05:05+00:00",
-  "source_date": "2026-12-23T14:20:00.986Z",
-  "raw": 58.51,
-  "nifty": 25526,
-  "vix": -13.07,
-  "fii": -100089,
+  "ts": "2026-12-24T15:02:04+00:00",
+  "source_date": "2026-12-24T14:20:00.601Z",
+  "raw": 53.97,
+  "nifty": 25280.4,
+  "vix": -12.66,
+  "fii": -106586,
   "comparisons": [
     {
       "label": "Yesterday",
-      "value": 47.28,
-      "zone": "Fear",
-      "date": "2026-12-22T00:00:00.000Z"
+      "value": 53.83,
+      "zone": "Greed",
+      "date": "2026-12-23T00:00:00.000Z"
     },
     {
       "label": "Last week",
-      "value": 56.87,
+      "value": 51.84,
       "zone": "Greed",
-      "date": "2026-12-16T00:00:00.000Z"
+      "date": "2026-12-17T00:00:00.000Z"
     },
     {
       "label": "Last month",
-      "value": 74.79,
-      "zone": "Extreme Greed",
-      "date": "2026-11-20T00:00:00.000Z"
+      "value": 66.51,
+      "zone": "Greed",
+      "date": "2026-11-23T00:00:00.000Z"
     },
     {
       "label": "Last year",
-      "value": 33.58,
+      "value": 33.37,
       "zone": "Fear",
-      "date": "2025-12-16T00:00:00.000Z"
+      "date": "2025-12-17T00:00:00.000Z"
     }
   ],
-  "summary": "The Indian market's MMI slightly compressed over the day, shifting from 'Greed' to neutral, while touching a historical low last year."
+  "summary": "The Indian equity market's Tickertape Market Mood Index (MMI) scores 56.2, indicating a \"Greed\" mood, down from 67 last month."
 }
