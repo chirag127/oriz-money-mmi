@@ -2,7 +2,7 @@
   "source": "tickertape",
   "value": 56.24,
   "zone": "Greed",
-  "ts": "2026-12-24T15:02:04+00:00",
+  "ts": "2026-12-25T15:01:27+00:00",
   "source_date": "2026-12-24T14:20:00.601Z",
   "raw": 53.97,
   "nifty": 25280.4,
@@ -34,5 +34,5 @@
       "date": "2025-12-17T00:00:00.000Z"
     }
   ],
-  "summary": "The Indian equity market's Tickertape Market Mood Index (MMI) scores 56.2, indicating a \"Greed\" mood, down from 67 last month."
+  "summary": "The Tickertape Market Mood Index is neutral, trending slightly lower as the MMI falls from its recent high, amid declining volatility in Indian markets."
 }
