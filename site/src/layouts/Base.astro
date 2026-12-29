@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-import Shell from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
-import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import Shell from '@chirag127/oriz-astro/BaseLayout.astro';
+import Footer from '@chirag127/oriz-astro/Footer.astro';
+import { orizFooter } from '@chirag127/oriz-brand';
+import Header from '@chirag127/oriz-astro/Header.astro';
+import Sidebar from '@chirag127/oriz-astro/Sidebar.astro';
 
 interface Props {
   title?: string;
@@ -31,10 +32,10 @@ const jsonLd = [
 
 <Shell title={title} description={desc} siteName="Oriz Market Mood" siteUrl="https://mmi.oriz.in" jsonLd={jsonLd}>
   <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <Header slot="header" name="Oriz Market Mood" homeHref="/" badge="MMI" section="Market Mood" nav={nav} />
+  <Header slot="header" name="Oriz Market Mood" homeHref="/" nav={nav} />
   <Sidebar slot="sidebar" items={nav} label="On this page" />
   <slot />
-  <Footer
+  <Footer {...orizFooter} legalBase="https://oriz.in"
     slot="footer"
     name="Oriz Market Mood"
     blurb="The Tickertape Market Mood Index for Indian equities, read hourly."
