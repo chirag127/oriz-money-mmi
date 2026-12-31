@@ -1,38 +1,38 @@
 {
   "source": "tickertape",
-  "value": 41.79,
+  "value": 43.55,
   "zone": "Fear",
-  "ts": "2026-12-30T15:27:14+00:00",
-  "source_date": "2026-12-30T14:20:01.666Z",
-  "raw": 43.06,
-  "nifty": 25078.65,
-  "vix": -13.39,
+  "ts": "2026-12-31T15:37:36+00:00",
+  "source_date": "2026-12-31T14:20:00.709Z",
+  "raw": 44.03,
+  "nifty": 25309.9,
+  "vix": -13.37,
   "fii": -85217,
   "comparisons": [
     {
       "label": "Yesterday",
-      "value": 45.15,
+      "value": 41.79,
       "zone": "Fear",
-      "date": "2026-12-29T00:00:00.000Z"
+      "date": "2026-12-30T00:00:00.000Z"
     },
     {
       "label": "Last week",
-      "value": 47.28,
-      "zone": "Fear",
-      "date": "2026-12-22T00:00:00.000Z"
+      "value": 53.83,
+      "zone": "Greed",
+      "date": "2026-12-23T00:00:00.000Z"
     },
     {
       "label": "Last month",
-      "value": 66.33,
+      "value": 67.38,
       "zone": "Greed",
-      "date": "2026-11-27T00:00:00.000Z"
+      "date": "2026-11-30T00:00:00.000Z"
     },
     {
       "label": "Last year",
-      "value": 38.71,
+      "value": 45.92,
       "zone": "Fear",
-      "date": "2025-12-22T00:00:00.000Z"
+      "date": "2025-12-23T00:00:00.000Z"
     }
   ],
-  "summary": "The Indian market's Tickertape Market Mood Index has slipped to 41.8, indicating a lingering sense of fear that has not significantly improved from yesterday's reading."
+  "summary": "The MMI is now at 43.5, signaling immense fear, with declining VIX, amid a 11% drop in the composite index of Nifty."
 }
